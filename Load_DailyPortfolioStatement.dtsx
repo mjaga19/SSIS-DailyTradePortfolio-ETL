@@ -1,0 +1,1532 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/27/2026 10:54:41 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="YUVAN"
+  DTS:CreatorName="YUVAN\jagad"
+  DTS:DTSID="{A37A4F99-53E9-44B4-8EA1-A5041A541278}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="18441"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{5540EF40-C7D0-4C61-9E0A-F3C5598228F5}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Dest.PortfolioReportingDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{be97be4d-3c2e-4a18-ab5b-3e292b3b8ca7}"
+      DTS:ObjectName="Dest.PortfolioReportingDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=yuvan;Initial Catalog=PortfolioReportingDB;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{C7FCF521-D404-4420-AB2E-601AE6631134}yuvan.TradeTransactionalDB;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Source_TradeTransactionalDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{C7FCF521-D404-4420-AB2E-601AE6631134}"
+      DTS:ObjectName="Source_TradeTransactionalDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=yuvan;Initial Catalog=TradeTransactionalDB;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{C7FCF521-D404-4420-AB2E-601AE6631134}yuvan.TradeTransactionalDB;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{21DD75DB-0B93-44C2-A5C3-AB4805AD4716}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="AuditID">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7056E59A-5477-4DEA-8F3D-3207072B890C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="EmailRecipients">
+      <DTS:VariableValue
+        DTS:DataType="8">mjagadeeswari@gmail.com</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{177FC18D-6B67-4FF7-AEB5-45054DDBD246}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="DATEADD(&quot;dd&quot;, -1, GETDATE())"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="ReportDate">
+      <DTS:VariableValue
+        DTS:DataType="7">11/26/2026 10:36:13 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{06548CDD-1304-44B1-B4FB-E0FC2AC307BE}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsExtracted">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2802EAB0-16A2-4AB7-BD89-640B92884A31}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowsLoaded">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Data Flow Task"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{4D8A5F56-CD2A-433A-A88B-21B20F6AB0CF}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Flow Task"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Data Flow Task\CNT - Rows Extracted"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="CNT - Rows Extracted">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowsExtracted</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\CNT - Rows Extracted.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\CNT - Rows Extracted.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Data Flow Task\CNT - Rows Extracted.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\CNT - Rows Loaded"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="CNT - Rows Loaded">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowsLoaded</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\CNT - Rows Loaded.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\CNT - Rows Loaded.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Data Flow Task\CNT - Rows Loaded.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\DER - Add Audit Metadata"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="DER - Add Audit Metadata"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\DER - Add Audit Metadata.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\DER - Add Audit Metadata.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Data Flow Task\DER - Add Audit Metadata.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\DER - Add Audit Metadata.Outputs[Derived Column Output].Columns[ETL_AuditID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Data Flow Task\DER - Add Audit Metadata.Outputs[Derived Column Output].Columns[ETL_AuditID]"
+                      name="ETL_AuditID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">@[User::AuditID]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">@[User::AuditID]</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Data Flow Task\DER - Add Audit Metadata.Outputs[Derived Column Output].Columns[LoadedDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Data Flow Task\DER - Add Audit Metadata.Outputs[Derived Column Output].Columns[LoadedDate]"
+                      name="LoadedDate"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Data Flow Task\DER - Add Audit Metadata.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Data Flow Task\DER - Add Audit Metadata.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\DER - Add Audit Metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\DER - Add Audit Metadata.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\DER - Add Audit Metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\DER - Add Audit Metadata.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\DST - DailyPortfolioStatement"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DST - DailyPortfolioStatement"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DailyPortfolioStatement]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Dest.PortfolioReportingDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[Dest.PortfolioReportingDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].Columns[ReportDate]"
+                      cachedDataType="dbDate"
+                      cachedName="ReportDate"
+                      externalMetadataColumnId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[ReportDate]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[ReportDate]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].Columns[AccountID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="AccountID"
+                      externalMetadataColumnId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[AccountID]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[AccountID]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].Columns[TickerSymbol]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="TickerSymbol"
+                      externalMetadataColumnId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[TickerSymbol]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[TickerSymbol]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].Columns[AssetClass]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="AssetClass"
+                      externalMetadataColumnId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[AssetClass]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[AssetClass]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].Columns[TotalBuyQty]"
+                      cachedDataType="numeric"
+                      cachedName="TotalBuyQty"
+                      cachedPrecision="38"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[TotalBuyQty]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[TotalBuyQty]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].Columns[TotalSellQty]"
+                      cachedDataType="numeric"
+                      cachedName="TotalSellQty"
+                      cachedPrecision="38"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[TotalSellQty]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[TotalSellQty]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].Columns[NetQuantity]"
+                      cachedDataType="numeric"
+                      cachedName="NetQuantity"
+                      cachedPrecision="38"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[NetQuantity]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[NetQuantity]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].Columns[AvgExecutionPrice]"
+                      cachedDataType="numeric"
+                      cachedName="AvgExecutionPrice"
+                      cachedPrecision="18"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[AvgExecutionPrice]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[AvgExecutionPrice]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].Columns[GrossTradeVolume]"
+                      cachedDataType="numeric"
+                      cachedName="GrossTradeVolume"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[GrossTradeVolume]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[GrossTradeVolume]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].Columns[TotalCommission]"
+                      cachedDataType="numeric"
+                      cachedName="TotalCommission"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[TotalCommission]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[TotalCommission]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].Columns[NetRealizedPnL]"
+                      cachedDataType="numeric"
+                      cachedName="NetRealizedPnL"
+                      cachedPrecision="18"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[NetRealizedPnL]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[NetRealizedPnL]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].Columns[ETL_AuditID]"
+                      cachedDataType="i4"
+                      cachedName="ETL_AuditID"
+                      externalMetadataColumnId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[ETL_AuditID]"
+                      lineageId="Package\Data Flow Task\DER - Add Audit Metadata.Outputs[Derived Column Output].Columns[ETL_AuditID]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].Columns[LoadedDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="LoadedDate"
+                      externalMetadataColumnId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[LoadedDate]"
+                      lineageId="Package\Data Flow Task\DER - Add Audit Metadata.Outputs[Derived Column Output].Columns[LoadedDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[StatementID]"
+                      dataType="i8"
+                      name="StatementID" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[ReportDate]"
+                      dataType="dbDate"
+                      name="ReportDate" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[AccountID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="AccountID" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[TickerSymbol]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="TickerSymbol" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[AssetClass]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="AssetClass" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[TotalBuyQty]"
+                      dataType="numeric"
+                      name="TotalBuyQty"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[TotalSellQty]"
+                      dataType="numeric"
+                      name="TotalSellQty"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[NetQuantity]"
+                      dataType="numeric"
+                      name="NetQuantity"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[AvgExecutionPrice]"
+                      dataType="numeric"
+                      name="AvgExecutionPrice"
+                      precision="18"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[GrossTradeVolume]"
+                      dataType="numeric"
+                      name="GrossTradeVolume"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[TotalCommission]"
+                      dataType="numeric"
+                      name="TotalCommission"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[NetRealizedPnL]"
+                      dataType="numeric"
+                      name="NetRealizedPnL"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[ETL_AuditID]"
+                      dataType="i4"
+                      name="ETL_AuditID" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input].ExternalColumns[LoadedDate]"
+                      dataType="dbTimeStamp2"
+                      name="LoadedDate"
+                      scale="7" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\DST - DailyPortfolioStatement.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\DST - DailyPortfolioStatement.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\DST - DailyPortfolioStatement.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task\SRC - Aggregated Daily Trades"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="SRC - Aggregated Daily Trades"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+    TradeDate AS ReportDate,
+    AccountID,
+    TickerSymbol,
+    AssetClass,
+    SUM(CASE WHEN TradeSide = 'BUY'  THEN Quantity ELSE 0 END) AS TotalBuyQty,
+    SUM(CASE WHEN TradeSide = 'SELL' THEN Quantity ELSE 0 END) AS TotalSellQty,
+    SUM(CASE WHEN TradeSide = 'BUY'  THEN Quantity ELSE -Quantity END) AS NetQuantity,
+    CAST(AVG(ExecutionPrice) AS DECIMAL(18,6)) AS AvgExecutionPrice,
+    CAST(SUM(Quantity * ExecutionPrice) AS DECIMAL(18,2)) AS GrossTradeVolume,
+    CAST(SUM(Commission) AS DECIMAL(18,2)) AS TotalCommission,
+    CAST(SUM(RealizedPnL) AS DECIMAL(18,2)) AS NetRealizedPnL
+FROM dbo.TradeTransactions
+WHERE TradeDate = ?
+  AND TradeStatus = 'SETTLED'
+GROUP BY TradeDate, AccountID, TickerSymbol, AssetClass;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"Parameter0:Input",{177FC18D-6B67-4FF7-AEB5-45054DDBD246};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Source_TradeTransactionalDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[Source_TradeTransactionalDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[ReportDate]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[ReportDate]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[ReportDate]"
+                      name="ReportDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[AccountID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[AccountID]"
+                      length="20"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[AccountID]"
+                      name="AccountID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[TickerSymbol]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[TickerSymbol]"
+                      length="15"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[TickerSymbol]"
+                      name="TickerSymbol"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[AssetClass]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[AssetClass]"
+                      length="30"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[AssetClass]"
+                      name="AssetClass"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[TotalBuyQty]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[TotalBuyQty]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[TotalBuyQty]"
+                      name="TotalBuyQty"
+                      precision="38"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[TotalSellQty]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[TotalSellQty]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[TotalSellQty]"
+                      name="TotalSellQty"
+                      precision="38"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[NetQuantity]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[NetQuantity]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[NetQuantity]"
+                      name="NetQuantity"
+                      precision="38"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[AvgExecutionPrice]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[AvgExecutionPrice]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[AvgExecutionPrice]"
+                      name="AvgExecutionPrice"
+                      precision="18"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[GrossTradeVolume]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[GrossTradeVolume]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[GrossTradeVolume]"
+                      name="GrossTradeVolume"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[TotalCommission]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[TotalCommission]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[TotalCommission]"
+                      name="TotalCommission"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[NetRealizedPnL]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[NetRealizedPnL]"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].Columns[NetRealizedPnL]"
+                      name="NetRealizedPnL"
+                      precision="18"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[ReportDate]"
+                      dataType="dbDate"
+                      name="ReportDate" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[AccountID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="AccountID" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[TickerSymbol]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="TickerSymbol" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[AssetClass]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="AssetClass" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[TotalBuyQty]"
+                      dataType="numeric"
+                      name="TotalBuyQty"
+                      precision="38"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[TotalSellQty]"
+                      dataType="numeric"
+                      name="TotalSellQty"
+                      precision="38"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[NetQuantity]"
+                      dataType="numeric"
+                      name="NetQuantity"
+                      precision="38"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[AvgExecutionPrice]"
+                      dataType="numeric"
+                      name="AvgExecutionPrice"
+                      precision="18"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[GrossTradeVolume]"
+                      dataType="numeric"
+                      name="GrossTradeVolume"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[TotalCommission]"
+                      dataType="numeric"
+                      name="TotalCommission"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output].ExternalColumns[NetRealizedPnL]"
+                      dataType="numeric"
+                      name="NetRealizedPnL"
+                      precision="18"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[ReportDate]"
+                      dataType="dbDate"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[ReportDate]"
+                      name="ReportDate" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[AccountID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[AccountID]"
+                      name="AccountID" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[TickerSymbol]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[TickerSymbol]"
+                      name="TickerSymbol" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[AssetClass]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[AssetClass]"
+                      name="AssetClass" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[TotalBuyQty]"
+                      dataType="numeric"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[TotalBuyQty]"
+                      name="TotalBuyQty"
+                      precision="38"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[TotalSellQty]"
+                      dataType="numeric"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[TotalSellQty]"
+                      name="TotalSellQty"
+                      precision="38"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[NetQuantity]"
+                      dataType="numeric"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[NetQuantity]"
+                      name="NetQuantity"
+                      precision="38"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[AvgExecutionPrice]"
+                      dataType="numeric"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[AvgExecutionPrice]"
+                      name="AvgExecutionPrice"
+                      precision="18"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[GrossTradeVolume]"
+                      dataType="numeric"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[GrossTradeVolume]"
+                      name="GrossTradeVolume"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[TotalCommission]"
+                      dataType="numeric"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[TotalCommission]"
+                      name="TotalCommission"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[NetRealizedPnL]"
+                      dataType="numeric"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[NetRealizedPnL]"
+                      name="NetRealizedPnL"
+                      precision="18"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Data Flow Task.Paths[Derived Column Output]"
+              endId="Package\Data Flow Task\CNT - Rows Loaded.Inputs[Row Count Input 1]"
+              name="Derived Column Output"
+              startId="Package\Data Flow Task\DER - Add Audit Metadata.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Data Flow Task.Paths[OLE DB Source Output]"
+              endId="Package\Data Flow Task\CNT - Rows Extracted.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\Data Flow Task\SRC - Aggregated Daily Trades.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Data Flow Task.Paths[Row Count Output 1]"
+              endId="Package\Data Flow Task\DER - Add Audit Metadata.Inputs[Derived Column Input]"
+              name="Row Count Output 1"
+              startId="Package\Data Flow Task\CNT - Rows Extracted.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\Data Flow Task.Paths[Row Count Output 11]"
+              endId="Package\Data Flow Task\DST - DailyPortfolioStatement.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\Data Flow Task\CNT - Rows Loaded.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Clean Target Partition"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{B89CEA41-5AA8-4510-8DD0-F778E4C03B22}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Clean Target Partition"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{be97be4d-3c2e-4a18-ab5b-3e292b3b8ca7}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_PrepareDailyStatement ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::CancelEvent"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Complete Audit Log"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{854E181D-CC5E-4C0E-9DB8-8AF21B3268B1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Complete Audit Log"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{be97be4d-3c2e-4a18-ab5b-3e292b3b8ca7}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_ManageAuditLog @Status = 'SUCCESS', @AuditID = ?, @RowsExtracted = ?, @RowsLoaded = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::AuditID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::RowsExtracted"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::RowsLoaded"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Notify Report Server &amp; Ops"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{50E39725-A161-4348-8FEF-407EC6BE257D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Notify Report Server &amp; Ops"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{be97be4d-3c2e-4a18-ab5b-3e292b3b8ca7}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_SendETLNotification ?, 'SUCCESS', ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::AuditID"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::EmailRecipients"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Start Audit Log"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{E5F67C95-25C7-423E-B633-15A2C74A7310}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Start Audit Log"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{be97be4d-3c2e-4a18-ab5b-3e292b3b8ca7}"
+          SQLTask:SqlStatementSource="EXEC dbo.usp_ManageAuditLog @Status = 'RUNNING', @PackageName = ?, @ReportDate = ?, @AuditID = ? OUTPUT" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::ReportDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::AuditID"
+            SQLTask:ParameterDirection="Output"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{857414BC-CBBC-42BD-9253-BECBBE4505B4}"
+      DTS:From="Package\SQL - Start Audit Log"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\SQL - Clean Target Partition" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{49271044-6D1C-4896-94BD-FF5F2EC4B929}"
+      DTS:From="Package\SQL - Clean Target Partition"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Data Flow Task" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{17C17015-036B-4229-B31C-8FADCB81909F}"
+      DTS:From="Package\Data Flow Task"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\SQL - Complete Audit Log" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{4A997A02-9462-4E00-A889-DFF769995ED8}"
+      DTS:From="Package\SQL - Complete Audit Log"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\SQL - Notify Report Server &amp; Ops" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{E3FEE9F6-B46B-45C3-B974-D64F0528AD60}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{36542F92-EDFD-4839-BD1C-9F82C286C355}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Log Error to Database"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{96BECF7F-8651-4FC7-A093-7B61FD4D8028}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Log Error to Database"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{be97be4d-3c2e-4a18-ab5b-3e292b3b8ca7}"
+              SQLTask:SqlStatementSource="EXEC dbo.usp_LogPackageError ?, ?, ?, ?, ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::AuditID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="System::PackageName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="2"
+                SQLTask:DtsVariableName="System::SourceName"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="3"
+                SQLTask:DtsVariableName="System::ErrorCode"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="4"
+                SQLTask:DtsVariableName="System::ErrorDescription"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="130"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL - Send Failure Alert Email"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:Description="Execute SQL Task"
+          DTS:DTSID="{AE503440-E266-4EC5-9BC7-EEAB551FC04C}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL - Send Failure Alert Email"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{be97be4d-3c2e-4a18-ab5b-3e292b3b8ca7}"
+              SQLTask:SqlStatementSource="EXEC dbo.usp_SendETLNotification ?, 'FAILED', ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="0"
+                SQLTask:DtsVariableName="User::AuditID"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="3"
+                SQLTask:ParameterSize="-1" />
+              <SQLTask:ParameterBinding
+                SQLTask:ParameterName="1"
+                SQLTask:DtsVariableName="User::EmailRecipients"
+                SQLTask:ParameterDirection="Input"
+                SQLTask:DataType="129"
+                SQLTask:ParameterSize="-1" />
+            </SQLTask:SqlTaskData>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{43F05CAB-36C6-40F6-B2EA-63BA5C90E59A}"
+          DTS:EvalOp="3"
+          DTS:Expression="@[System::SourceName] == @[System::PackageName]"
+          DTS:From="Package.EventHandlers[OnError]\SQL - Log Error to Database"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package.EventHandlers[OnError]\SQL - Send Failure Alert Email" />
+      </DTS:PrecedenceConstraints>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="155,42"
+          Id="Package\Data Flow Task"
+          TopLeft="263,264" />
+        <NodeLayout
+          Size="183,42"
+          Id="Package\SQL - Start Audit Log"
+          TopLeft="65.5,65.5" />
+        <NodeLayout
+          Size="217,42"
+          Id="Package\SQL - Clean Target Partition"
+          TopLeft="132,154" />
+        <NodeLayout
+          Size="170,42"
+          Id="Package\SQL - Complete Audit Log"
+          TopLeft="524.5,269.5" />
+        <NodeLayout
+          Size="243,42"
+          Id="Package\SQL - Notify Report Server &amp; Ops"
+          TopLeft="754,268" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="157,107.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="83.5,46.5"
+              Start="0,0"
+              End="83.5,39">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.25"
+                    Point2="0,23.25"
+                    Point3="4,23.25" />
+                  <mssgle:LineSegment
+                    End="79.5,23.25" />
+                  <mssgle:CubicBezierSegment
+                    Point1="79.5,23.25"
+                    Point2="83.5,23.25"
+                    Point3="83.5,27.25" />
+                  <mssgle:LineSegment
+                    End="83.5,39" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="240.5,196">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="100,68"
+              Start="0,0"
+              End="100,60.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30"
+                    Point2="0,34"
+                    Point3="4,34" />
+                  <mssgle:LineSegment
+                    End="96,34" />
+                  <mssgle:CubicBezierSegment
+                    Point1="96,34"
+                    Point2="100,34"
+                    Point3="100,38" />
+                  <mssgle:LineSegment
+                    End="100,60.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="418,287.75">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="106.5,0"
+              Start="0,0"
+              End="99,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="99,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="694.5,289.75">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="59.5,0"
+              Start="0,0"
+              End="52,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="52,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Data Flow Task">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="233,42"
+          Id="Package\Data Flow Task\SRC - Aggregated Daily Trades"
+          TopLeft="220.5,81.5" />
+        <NodeLayout
+          Size="188,42"
+          Id="Package\Data Flow Task\CNT - Rows Extracted"
+          TopLeft="239.5,161.5" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[OLE DB Source Output]"
+          TopLeft="335.25,123.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38"
+              Start="0,0"
+              End="0,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-15.47556640625,10.44873046875,30.9511328125,9.6025390625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="226,42"
+          Id="Package\Data Flow Task\DST - DailyPortfolioStatement"
+          TopLeft="787.5,239.5" />
+        <NodeLayout
+          Size="208,42"
+          Id="Package\Data Flow Task\DER - Add Audit Metadata"
+          TopLeft="222.5,232.5" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Row Count Output 1]"
+          TopLeft="330,203.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29"
+              Start="0,0"
+              End="0,21.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-15.47556640625,5.94873046875,30.9511328125,9.6025390625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="178,42"
+          Id="Package\Data Flow Task\CNT - Rows Loaded"
+          TopLeft="481.5,237.5" />
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Derived Column Output]"
+          TopLeft="430.5,256">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="51,0"
+              Start="0,0"
+              End="43.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="43.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="6.27443359375,5,30.9511328125,9.6025390625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Data Flow Task.Paths[Row Count Output 11]"
+          TopLeft="659.5,259.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="128,0"
+              Start="0,0"
+              End="120.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="120.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="44.77443359375,5,30.9511328125,9.6025390625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task\SRC - Aggregated Daily Trades">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task\DST - DailyPortfolioStatement">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="218,42"
+          Id="Package.EventHandlers[OnError]\SQL - Log Error to Database"
+          TopLeft="245,96" />
+        <NodeLayout
+          Size="229,42"
+          Id="Package.EventHandlers[OnError]\SQL - Send Failure Alert Email"
+          TopLeft="608,92" />
+        <EdgeLayout
+          Id="Package.EventHandlers[OnError].PrecedenceConstraints[Constraint]"
+          TopLeft="463,115">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="145,0"
+              Start="0,0"
+              End="137.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="137.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="60.75,5,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
